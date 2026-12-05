@@ -2,12 +2,12 @@
 // Copyright (c) 2026 waya0125
 #include "Aes128Ecb.hpp"
 #include "AsieStreamCipher.hpp"
-#include "B25Decoder.hpp"
+#include "bondriver_common/B25Decoder.hpp"
 #include "Mtvu3sCardReader.hpp"
-#include "Multi2.hpp"
+#include "bondriver_common/Multi2.hpp"
 #include "SatChannelTable.hpp"
 #include "SatTsid.hpp"
-#include "Settler.hpp"
+#include "bondriver_common/Settler.hpp"
 #include "UsbSelect.hpp"
 
 #include <algorithm>
@@ -51,7 +51,7 @@ void TestMulti2RoundTrip() {
     for (int i = 0; i < 8; ++i) cbc[i] = uint8_t(0x80 + i);
     for (int i = 0; i < 16; ++i) ks[i] = uint8_t(0xa0 + i);
 
-    dyna::Multi2Cipher m(sys, cbc, 4);
+    bondriver_common::Multi2Cipher m(sys, cbc, 4);
     m.SetScrambleKey(ks);
     std::vector<uint8_t> orig(184);
     for (size_t i = 0; i < orig.size(); ++i) orig[i] = uint8_t(i * 11 + 3);
@@ -62,7 +62,7 @@ void TestMulti2RoundTrip() {
 }
 
 void TestSettler() {
-    dyna::Settler s(3, 100);
+    bondriver_common::Settler s(3, 100);
     std::vector<uint8_t> pkts(188 * 4, 0);
     pkts[0] = 0x47; pkts[1] = 0x00; pkts[2] = 0x00; pkts[3] = 0x10;
     pkts[188] = 0x47; pkts[189] = 0x01; pkts[190] = 0x00; pkts[191] = 0x10;
@@ -361,14 +361,14 @@ void TestB25DecoderWithMtvu3sCard() {
                            MakeEncryptedReply(0x00, init_resp), false});
 
     auto reader = usb.MakeReader();
-    dyna::BcasTransport tr;
+    bondriver_common::BcasTransport tr;
     tr.reset = [&reader]() { return reader.Reset(); };
     tr.transmit = [&reader](const uint8_t* apdu, size_t len, std::vector<uint8_t>& resp) {
         return reader.Transmit(apdu, len, resp);
     };
     tr.max_apdu_len = friio::kMtvu3sCardMaxApdu;
 
-    dyna::B25Decoder b25;
+    bondriver_common::B25Decoder b25;
     assert(b25.Init(std::move(tr), 4, 1));
     assert(b25.IsReady());
     assert(!b25.IsSynced());

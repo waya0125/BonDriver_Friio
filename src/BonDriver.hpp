@@ -6,10 +6,10 @@
 
 #include "IBonDriver2.h"
 #include "AsieStreamCipher.hpp"
-#include "B25Decoder.hpp"
+#include "bondriver_common/B25Decoder.hpp"
 #include "Mtvu3sDevice.hpp"
 #include "SatChannelTable.hpp"
-#include "Settler.hpp"
+#include "bondriver_common/Settler.hpp"
 #include "UsbSelect.hpp"
 #include "Ut100bDevice.hpp"
 
@@ -90,8 +90,8 @@ private:
     // ストリーム処理（ストリームスレッド専用）
     size_t stale_drop_ = 0;
     std::vector<uint8_t> rest_;
-    dyna::Settler settler_{5000, 200000};
-    dyna::B25Decoder b25_;
+    bondriver_common::Settler settler_{5000, 200000};
+    bondriver_common::B25Decoder b25_;
     bool b25_active_ = false;
 
     // B25 復号ワーカースレッド（USB 受信スレッドを ECM 待機でブロックしないため分離）

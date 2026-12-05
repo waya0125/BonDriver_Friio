@@ -8,20 +8,20 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # MSVC ビルド時は CRT を静的リンク（/MT）し、VC++ 再頒布可能パッケージ不要にする
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
+add_subdirectory(third_party/BonDriver_common)
+
 add_library(friio_core STATIC
     src/AsieStreamCipher.cpp
     src/Tc90522.cpp
     src/SatTsid.cpp
     src/Fc0013.cpp
     src/Qm1d1c0042.cpp
-    src/Settler.cpp
-    src/Multi2.cpp
-    src/B25Decoder.cpp
     src/Mtvu3sCardReader.cpp
     src/SatChannelTable.cpp
     src/UsbSelect.cpp
 )
-target_include_directories(friio_core PUBLIC src include)
+target_include_directories(friio_core PUBLIC src)
+target_link_libraries(friio_core PUBLIC bondriver_common_iface bondriver_common_b25)
 
 if(WIN32)
     add_library(BonDriver_Friio SHARED
@@ -43,7 +43,7 @@ if(WIN32)
     endif()
 
     add_executable(bon_test tests/bon_test.cpp)
-    target_include_directories(bon_test PRIVATE include)
+    target_link_libraries(bon_test PRIVATE bondriver_common_iface)
     target_compile_definitions(bon_test PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX)
     if(MINGW)
         target_link_options(bon_test PRIVATE -static -static-libgcc -static-libstdc++)

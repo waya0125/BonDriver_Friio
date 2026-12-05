@@ -111,7 +111,7 @@ const BOOL BonDriverFriio::OpenTuner(void) {
                 tuner_name_ = L"BonDriver_Friio (QRS-UT100B)";
                 b25_active_ = false;
                 if (cfg_.enable_b25) {
-                    dyna::BcasTransport tr;
+                    bondriver_common::BcasTransport tr;
                     tr.reset = [this]() { return ut100b_.ResetBcas(); };
                     tr.transmit = [this](const uint8_t* apdu, size_t len, std::vector<uint8_t>& resp) {
                         return ut100b_.TransmitBcas(apdu, len, resp);
@@ -132,7 +132,7 @@ const BOOL BonDriverFriio::OpenTuner(void) {
             tuner_name_ = L"BonDriver_Friio (MonsterTV U3S)";
             b25_active_ = false;
             if (cfg_.enable_b25) {
-                dyna::BcasTransport tr;
+                bondriver_common::BcasTransport tr;
                 tr.reset = [this]() { return u3s_.ResetBcas(); };
                 tr.transmit = [this](const uint8_t* apdu, size_t len, std::vector<uint8_t>& resp) {
                     return u3s_.TransmitBcas(apdu, len, resp);
